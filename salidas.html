@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Próximas salidas | Andariegos Tours</title>
+<meta name="description" content="Calendario de las próximas excursiones de Andariegos Tours.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/interior.css">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/emblema.png">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+    <nav aria-label="Principal"><ul id="menu"><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="salidas.html" class=act aria-current=page>Salidas</a></li><li><a href="paquetes.html">Paquetes</a></li><li><a href="destino.html">Próximo destino</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="interior">
+
+<!-- ===== PORTADA ===== -->
+<section class="ph">
+  <div class="ph-foto" style="--foto:url('../img/fotos/foto-38.jpg')"></div>
+  <div class="wrap">
+    <nav class="migas" aria-label="Estás aquí"><a href="index.html">Inicio</a><span>Salidas</span></nav>
+    <h1>Próximas <span class="verde">salidas</span></h1>
+    <p class="lead">Excursiones en grupo con fecha fija. Mira cuándo salimos, a qué hora y desde dónde, y aparta tu cupo antes de que se llene.</p>
+  </div>
+  <a class="ph-bajar" href="#proxima" aria-label="Ver la próxima salida"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+</section>
+
+<!-- ===== LA PRÓXIMA SALIDA (edita aquí los datos de cada viaje nuevo) ===== -->
+<section class="sec" id="proxima">
+  <div class="wrap">
+    <div class="sec-cab revela"><div><span class="antetitulo">La que viene</span><h2>Nuestra próxima salida</h2></div><span class="demo">Datos de ejemplo</span></div>
+    <article class="destacada revela">
+      <div class="destacada-foto"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=70" alt="Salto de agua entre la vegetación" loading="lazy"><span class="sello">Senderismo</span></div>
+      <div class="destacada-info">
+        <h3>Saltos de Jarabacoa</h3>
+        <p>Un día entre montañas para caminar hasta el Salto de Baiguate y el Salto de Jimenoa, con almuerzo típico en Jarabacoa.</p>
+        <div class="reloj" data-reloj="2027-02-20T05:30:00" role="timer" aria-label="Tiempo que falta para la salida">
+          <div class="reloj-u"><div class="ficha" data-u="d"><span>00</span></div>días</div>
+          <div class="reloj-u"><div class="ficha" data-u="h"><span>00</span></div>horas</div>
+          <div class="reloj-u"><div class="ficha" data-u="m"><span>00</span></div>min</div>
+          <div class="reloj-u"><div class="ficha" data-u="s"><span>00</span></div>seg</div>
+        </div>
+        <dl class="datos-salida">
+          <div><dt>Fecha</dt><dd>Sáb 20 feb 2027</dd></div>
+          <div><dt>Salida</dt><dd>5:30 a. m.</dd></div>
+          <div><dt>Encuentro</dt><dd>Parque Central, La Romana</dd></div>
+          <div><dt>Precio</dt><dd>RD$3,500 por persona</dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn" data-wa="Hola Andariegos Tours, quiero apartar cupo para el viaje Saltos de Jarabacoa del sábado 20 de febrero." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Apartar mi cupo</a>
+          <a class="btn ghost" href="index.html#viaje">Ver todo el viaje</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== CALENDARIO CON FILTROS ===== -->
+<section class="sec gris">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div><span class="antetitulo">Calendario</span><h2>Todas las salidas</h2></div>
+      <div class="filtros" data-lista=".salidas-lista" role="group" aria-label="Filtrar salidas">
+        <button class="filtro" type="button" data-tipo="todas" aria-pressed="true">Todas</button>
+        <button class="filtro" type="button" data-tipo="senderismo" aria-pressed="false">Senderismo</button>
+        <button class="filtro" type="button" data-tipo="daypass" aria-pressed="false">Day Pass</button>
+        <button class="filtro" type="button" data-tipo="buggies" aria-pressed="false">Buggies</button>
+      </div>
+    </div>
+    <div class="salidas-lista">
+      <article class="salida inclina revela" data-tipo="senderismo" style="--d:0" data-inclina="6">
+        <div class="salida-foto"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy"><span class="salida-fecha">Sáb 20 feb · 5:30 a. m.</span></div>
+        <div class="salida-cuerpo"><span class="etiqueta">Senderismo · 12 de 30 cupos libres</span><h3>Saltos de Jarabacoa</h3><p>Baiguate, Jimenoa y almuerzo típico. RD$3,500.</p><a class="btn" data-wa="Hola Andariegos Tours, quiero apartar cupo para el viaje Saltos de Jarabacoa del sábado 20 de febrero." href="#" target="_blank" rel="noopener">Apartar cupo</a></div>
+      </article>
+      <article class="salida inclina revela" data-tipo="daypass" style="--d:1" data-inclina="6">
+        <div class="salida-foto"><img src="img/fotos/mini/foto-59.jpg" alt="" loading="lazy"><span class="salida-fecha">Fecha por anunciar</span></div>
+        <div class="salida-cuerpo"><span class="etiqueta">Day Pass</span><h3>Day Pass en grupo</h3><p>Piscina, juegos y comida. Precio <span class="tbd">por completar</span></p><a class="btn ghost" data-wa="Hola Andariegos Tours, avísenme cuando salga el próximo Day Pass." href="#" target="_blank" rel="noopener">Avísame cuando salga</a></div>
+      </article>
+      <article class="salida inclina revela" data-tipo="buggies" style="--d:2" data-inclina="6">
+        <div class="salida-foto"><img src="img/fotos/mini/foto-33.jpg" alt="" loading="lazy"><span class="salida-fecha">Fecha por anunciar</span></div>
+        <div class="salida-cuerpo"><span class="etiqueta">Buggies</span><h3>Buggies en la montaña</h3><p>Lodo, caminos y paradas para fotos. Precio <span class="tbd">por completar</span></p><a class="btn ghost" data-wa="Hola Andariegos Tours, avísenme cuando salga el próximo viaje de Buggies." href="#" target="_blank" rel="noopener">Avísame cuando salga</a></div>
+      </article>
+    </div>
+    <p class="lead revela" style="margin-top:34px">¿No ves una fecha que te funcione? <a href="contacto.html" style="color:var(--accion);font-weight:700">Escríbenos</a> y armamos una salida para tu grupo.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap pie-cols">
+    <div class="pie-marca">
+      <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+      <p>Vive. Explora. Recuerda.<br>Viajes en grupo desde La Romana, República Dominicana.</p>
+      <p><a href="https://www.instagram.com/anda.riegostours/" target="_blank" rel="noopener">Instagram @anda.riegostours</a><br><a data-wa href="#" target="_blank" rel="noopener">WhatsApp (829) 455-3850</a></p>
+    </div>
+    <nav aria-label="Experiencias"><h3>Experiencias</h3><a href="buggies.html">Buggies</a><a href="senderismo.html">Senderismo</a><a href="daypass.html">Day Pass</a><a href="hoteles.html">Hoteles y resort</a><a href="viajes.html">Viajes turísticos</a></nav>
+    <nav aria-label="Viaja con nosotros"><h3>Viaja con nosotros</h3><a href="salidas.html">Próximas salidas</a><a href="paquetes.html">Paquetes</a><a href="destino.html">Próximo destino</a><a href="nosotros.html">Nosotros</a><a href="testimonios.html">Testimonios</a></nav>
+    <nav aria-label="Ayuda"><h3>Ayuda</h3><a href="contacto.html">Contacto</a><a href="politicas.html">Políticas</a><a href="servicios.html">Servicios</a></nav>
+  </div>
+  <div class="wrap pie-final">© <span class="y"></span> Andariegos Tours · Todos los derechos reservados.</div>
+</footer>
+<a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+<script src="js/main.js"></script>
+<script src="js/interior.js"></script>
+</body>
+</html>

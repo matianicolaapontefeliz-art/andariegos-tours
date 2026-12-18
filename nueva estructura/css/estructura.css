@@ -1,0 +1,304 @@
+/* =====================================================
+   ANDARIEGOS TOURS — nueva estructura
+   Orden y anatomía de un gran sitio de tours
+   (buscador arriba, filas de tarjetas, página del viaje
+   con caja de reserva fija) con la esencia de Andariegos:
+   fotos reales, verde de acción, letra Archivo.
+   ===================================================== */
+
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../../assets/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../../assets/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+A720-A7FF; }
+
+:root {
+  --tinta: #10231c;
+  --tinta-suave: #4a5a54;
+  --gris: #6b7a74;
+  --borde: #dfe6e2;
+  --fondo-alt: #f4f7f5;
+  --accion: #15803d;
+  --accion-osc: #116632;
+  --accion-claro: #e3f6e9;
+  --lima: #a3e635;
+  --pie: #0d1f18;
+  --aviso: #b45309;
+  --sans: "Archivo", system-ui, sans-serif;
+  --r: 12px;
+  --sombra: 0 1px 2px rgba(16, 35, 28, .06), 0 6px 20px -10px rgba(16, 35, 28, .25);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 1rem/1.55 var(--sans); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accion); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.i { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.demo { display: inline-block; padding: 1px 8px; border: 1.5px dashed var(--aviso); border-radius: 99px; background: #fffbeb; color: var(--aviso); font: 700 .72rem/1.5 var(--sans); white-space: nowrap; vertical-align: middle; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- botones ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--accion); color: #fff; font: 700 1rem/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, transform .15s var(--ease); }
+.btn:hover { background: var(--accion-osc); }
+.btn:active { transform: scale(.98); }
+.btn.ancho { width: 100%; }
+.enlace { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; background: none; border: 0; padding: 0; }
+
+/* ---------- encabezado ---------- */
+.cabecera { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.cabecera.bajado { border-color: var(--borde); box-shadow: 0 6px 18px -14px rgba(16, 35, 28, .45); }
+.cab-fila { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.marca { display: flex; align-items: center; gap: 10px; font: 900 1.3rem/1 var(--sans); letter-spacing: -.03em; text-decoration: none; color: var(--tinta); flex: none; }
+.marca::before { content: ""; width: 42px; height: 42px; border-radius: 50%; background: #10302b url("../../img/emblema.png") center / 84% no-repeat; }
+.marca span { font-weight: 500; margin-left: .2em; color: var(--accion); }
+.cab-buscar { flex: 1; display: flex; justify-content: center; }
+.cab-buscar .buscador { max-width: 560px; transform: scale(.92); }
+.cab-iconos { display: flex; gap: 6px; margin-left: auto; }
+.cab-iconos a { display: grid; justify-items: center; gap: 2px; padding: 6px 10px; border-radius: 10px; font-size: .74rem; font-weight: 600; text-decoration: none; color: var(--tinta-suave); }
+.cab-iconos a:hover { background: var(--fondo-alt); color: var(--tinta); }
+.cab-iconos .i { width: 22px; height: 22px; }
+.cab-nav { display: flex; gap: 4px; padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
+.cab-nav a { padding: 8px 12px; border-radius: 8px; font-size: .92rem; font-weight: 600; color: var(--tinta-suave); text-decoration: none; white-space: nowrap; }
+.cab-nav a:hover { background: var(--fondo-alt); color: var(--tinta); }
+.cab-nav a[aria-current] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--accion); border-radius: 0; }
+
+/* ---------- buscador en píldora ---------- */
+.buscador { display: flex; align-items: center; width: 100%; padding: 6px; border: 1px solid var(--borde); border-radius: 99px; background: #fff; box-shadow: 0 4px 22px -8px rgba(16, 35, 28, .3); }
+.b-campo { position: relative; flex: 1 1 0; min-width: 0; display: grid; padding: 4px 18px; border-right: 1px solid var(--borde); }
+.b-campo:nth-last-of-type(1) { border-right: 0; }
+.b-campo label { font-size: .72rem; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+.b-campo select { width: 100%; padding: 2px 0; border: 0; background: transparent; font: 600 .98rem var(--sans); color: var(--tinta); cursor: pointer; appearance: none; text-overflow: ellipsis; }
+.b-campo select:focus-visible { outline: none; }
+.b-campo:focus-within { border-radius: 99px; box-shadow: 0 0 0 2px var(--accion); }
+.buscador .btn { flex: none; min-height: 50px; }
+
+/* ---------- portada ---------- */
+.portada { position: relative; padding: 56px 0 64px; background: linear-gradient(180deg, var(--accion-claro), #fff 92%); overflow: hidden; }
+.portada::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; background: url("../../img/cordillera.svg") bottom / cover no-repeat; opacity: .12; pointer-events: none; }
+.portada .wrap { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; gap: 14px; }
+.portada h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -.035em; }
+.portada p { max-width: 54ch; margin: 0 0 10px; color: var(--tinta-suave); font-size: 1.1rem; }
+.portada .buscador { max-width: 820px; }
+
+/* ---------- secciones ---------- */
+.seccion { padding: 44px 0 8px; }
+.seccion-cab { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.seccion-cab h2 { font-size: clamp(1.35rem, 2.4vw, 1.65rem); }
+.seccion-cab p { margin: 6px 0 0; color: var(--tinta-suave); }
+.flechas { display: flex; gap: 8px; flex: none; }
+.flechas button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--borde); border-radius: 50%; background: #fff; cursor: pointer; box-shadow: var(--sombra); }
+.flechas button:hover { border-color: var(--tinta); }
+.flechas button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+
+/* filas que se deslizan */
+.fila { display: grid; grid-auto-flow: column; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 10px; }
+.fila::-webkit-scrollbar { display: none; }
+.fila > * { scroll-snap-align: start; }
+.fila.seis { grid-auto-columns: calc((100% - 100px) / 6); }
+.fila.cuatro { grid-auto-columns: calc((100% - 60px) / 4); }
+
+/* mosaico de experiencias: foto cuadrada + nombre */
+.lugar { display: grid; gap: 8px; text-decoration: none; }
+.lugar img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); transition: transform .35s var(--ease); }
+.lugar figure { margin: 0; overflow: hidden; border-radius: var(--r); }
+.lugar:hover img { transform: scale(1.05); }
+.lugar b { font-size: 1rem; }
+.lugar small { display: block; color: var(--gris); font-size: .86rem; margin-top: -6px; }
+
+/* tarjeta de viaje (anatomía de gran sitio de tours) */
+.tarjeta { position: relative; display: flex; flex-direction: column; border-radius: var(--r); text-decoration: none; }
+.tarjeta-foto { position: relative; overflow: hidden; border-radius: var(--r); }
+.tarjeta-foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .35s var(--ease); }
+.tarjeta:hover .tarjeta-foto img { transform: scale(1.05); }
+.sello { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: var(--tinta); color: #fff; font-size: .76rem; font-weight: 700; }
+.sello.verde { background: var(--accion); }
+.compartir-mini { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--tinta); box-shadow: var(--sombra); }
+.tarjeta-cuerpo { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 12px 2px 0; }
+.tarjeta-dato { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--gris); }
+.tarjeta h3 { font-size: 1.04rem; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
+.tarjeta-rasgos { font-size: .86rem; color: var(--tinta-suave); }
+.tarjeta-pie { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; font-size: .86rem; color: var(--gris); }
+.tarjeta-pie strong { font-size: 1.1rem; color: var(--tinta); }
+.cupos-txt { color: var(--accion); font-weight: 700; }
+
+/* ¿Por qué reservar? */
+.razones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.razon { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 8px; align-items: center; padding: 24px; border: 1px solid var(--borde); border-radius: 16px; }
+.razon-icono { color: var(--accion); line-height: 0; }
+.razon-icono .i { width: 30px; height: 30px; stroke-width: 1.8; }
+.razon h3 { font-size: 1.08rem; }
+.razon p { grid-column: 1 / -1; margin: 0; color: var(--tinta-suave); font-size: .94rem; }
+
+/* pestañas de enlaces al final */
+.indice { padding: 48px 0 56px; }
+.indice-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--borde); overflow-x: auto; scrollbar-width: none; }
+.indice-tabs button { padding: 14px 20px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 600; color: var(--gris); cursor: pointer; white-space: nowrap; }
+.indice-tabs button[aria-selected="true"] { color: var(--tinta); border-color: var(--accion); }
+.indice-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 24px; padding-top: 24px; }
+.indice-panel[hidden] { display: none; }
+.indice-panel a { text-decoration: none; font-weight: 600; font-size: .95rem; }
+.indice-panel a:hover { text-decoration: underline; }
+.indice-panel small { display: block; color: var(--gris); font-weight: 400; font-size: .84rem; }
+
+/* ---------- pie ---------- */
+.pie { background: var(--pie); color: #d5e2dc; padding: 48px 0 28px; }
+.pie-cols { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 32px; }
+.pie .marca { color: #fff; }
+.pie .marca span { color: var(--lima); }
+.pie p { margin: 14px 0 0; font-size: .92rem; color: #a9bdb4; }
+.pie h2 { font-size: 1.05rem; color: #fff; margin-bottom: 12px; }
+.pie nav a { display: block; padding: 4px 0; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .3); }
+.pie nav a:hover { color: #fff; text-decoration-color: currentColor; }
+.pie-final { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .86rem; color: #a9bdb4; }
+.redes { display: flex; gap: 14px; }
+.redes a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.redes a:hover { background: rgba(255, 255, 255, .18); }
+
+/* botón flotante de WhatsApp */
+.wa { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45); }
+.wa .i { width: 28px; height: 28px; }
+
+/* =====================================================
+   PÁGINA DEL VIAJE
+   ===================================================== */
+.migas { display: flex; flex-wrap: wrap; gap: 6px; padding: 18px 0 10px; font-size: .88rem; color: var(--gris); }
+.migas a { text-decoration: none; }
+.migas a:hover { text-decoration: underline; color: var(--tinta); }
+.migas li + li::before { content: "›"; margin-right: 6px; }
+.viaje-titulo h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.03em; }
+.viaje-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 12px 0 18px; }
+.viaje-sub-izq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: .92rem; color: var(--tinta-suave); }
+.sello.en-linea { position: static; }
+.cuenta { font-weight: 700; color: var(--accion); }
+.viaje-acciones { display: flex; gap: 18px; }
+.viaje-acciones a, .viaje-acciones button { display: inline-flex; align-items: center; gap: 6px; }
+
+/* galería: una grande y cuatro pequeñas */
+.galeria { position: relative; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: min(440px, 52vw); border-radius: 16px; overflow: hidden; }
+.galeria figure { position: relative; margin: 0; overflow: hidden; }
+.galeria figure:first-child { grid-row: 1 / 3; }
+.galeria img { width: 100%; height: 100%; object-fit: cover; }
+.galeria .demo { position: absolute; left: 12px; bottom: 12px; }
+.galeria-nota { position: absolute; right: 14px; bottom: 14px; padding: 8px 14px; border-radius: 99px; background: rgba(255, 255, 255, .94); font-size: .84rem; font-weight: 700; }
+
+/* dos columnas: contenido + caja de reserva */
+.viaje-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 48px; align-items: start; padding: 32px 0 56px; }
+.viaje-intro { font-size: 1.08rem; color: var(--tinta-suave); }
+.bloque { padding: 28px 0; border-top: 1px solid var(--borde); }
+.bloque:first-of-type { border-top: 0; padding-top: 8px; }
+.bloque > h2 { font-size: 1.35rem; margin-bottom: 16px; }
+.bloque-lado { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+.bloque-lado > h2 { margin: 0; font-size: 1.15rem; }
+
+/* datos clave con iconos */
+.claves { display: grid; gap: 18px; }
+.claves li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
+.claves .i { width: 24px; height: 24px; color: var(--accion); margin-top: 1px; }
+.claves b { display: block; }
+.claves span { color: var(--tinta-suave); font-size: .94rem; }
+
+.puntos li { position: relative; padding: 0 0 10px 22px; }
+.puntos li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--tinta); }
+.texto p { color: var(--tinta-suave); }
+.leer-mas[data-cerrado] .texto { max-height: 7.4em; overflow: hidden; mask-image: linear-gradient(#000 55%, transparent); }
+
+/* itinerario */
+.itinerario { position: relative; display: grid; gap: 4px; }
+.itinerario li { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding-bottom: 18px; }
+.itinerario li::before { content: ""; position: absolute; left: 16px; top: 30px; bottom: 0; width: 2px; background: var(--borde); }
+.itinerario li:last-child::before { display: none; }
+.parada { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accion); background: #fff; color: var(--accion); }
+.parada .i { width: 17px; height: 17px; }
+.itinerario li.extremo .parada { background: var(--accion); color: #fff; }
+.itinerario b { display: block; padding-top: 5px; }
+.itinerario small { display: block; color: var(--gris); font-size: .88rem; }
+
+/* incluye / no incluye */
+.incluye li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding-bottom: 10px; }
+.incluye .si { color: var(--accion); }
+.incluye .no { color: #b42318; }
+
+/* punto de encuentro */
+.mapa { margin-top: 14px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--borde); }
+.mapa iframe { display: block; width: 100%; height: 260px; border: 0; }
+
+/* reseñas */
+.resenas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.resena { padding: 18px; border: 1px dashed var(--borde); border-radius: var(--r); background: var(--fondo-alt); }
+.resena p { margin: 8px 0 0; color: var(--gris); font-style: italic; }
+.resena b { font-size: .94rem; }
+
+/* pregunta por WhatsApp */
+.pregunta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; border-radius: var(--r); background: var(--accion-claro); }
+.pregunta p { margin: 0; font-weight: 600; }
+
+/* caja de reserva fija */
+.reserva { position: sticky; top: 92px; display: grid; gap: 16px; padding: 22px; border: 1px solid var(--borde); border-radius: 16px; background: #fff; box-shadow: 0 12px 34px -18px rgba(16, 35, 28, .4); }
+.reserva-precio small { display: block; color: var(--gris); font-size: .86rem; }
+.reserva-precio strong { font-size: 1.7rem; letter-spacing: -.02em; }
+.reserva-precio span { color: var(--tinta-suave); }
+.reserva-campos { display: grid; border: 1px solid var(--borde); border-radius: var(--r); }
+.r-campo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.r-campo + .r-campo { border-top: 1px solid var(--borde); }
+.r-campo small { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--gris); }
+.r-campo b { font-size: .96rem; }
+.contador { display: flex; align-items: center; gap: 12px; }
+.contador button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--borde); border-radius: 50%; background: #fff; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.contador button:hover:not(:disabled) { border-color: var(--tinta); }
+.contador button:disabled { opacity: .35; cursor: default; }
+.contador output { min-width: 1.4em; text-align: center; font-weight: 700; }
+.reserva-total { display: flex; justify-content: space-between; font-weight: 700; }
+.reserva-total span:last-child { font-size: 1.1rem; }
+.reserva-nota { display: grid; gap: 10px; font-size: .88rem; color: var(--tinta-suave); }
+.reserva-nota li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.reserva-nota .i { color: var(--accion); width: 20px; height: 20px; }
+.cupos-barra { height: 8px; border-radius: 99px; background: var(--fondo-alt); overflow: hidden; }
+.cupos-barra span { display: block; height: 100%; border-radius: inherit; background: var(--accion); }
+.cupos-linea { display: flex; justify-content: space-between; font-size: .86rem; margin-bottom: 6px; }
+
+/* barra de reserva del celular */
+.reserva-movil { display: none; }
+
+/* ---------- celular y tableta ---------- */
+@media (max-width: 1000px) {
+  .fila.seis { grid-auto-columns: 30%; }
+  .fila.cuatro { grid-auto-columns: 42%; }
+  .viaje-cuerpo { grid-template-columns: 1fr; }
+  .reserva-lado { order: -1; }
+  .reserva { position: static; }
+  .reserva-movil { position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--borde); box-shadow: 0 -8px 24px -16px rgba(0, 0, 0, .4); }
+  .reserva-movil small { display: block; color: var(--gris); font-size: .8rem; }
+  .reserva-movil strong { font-size: 1.2rem; }
+  .con-barra .wa { bottom: 92px; }
+  .con-barra .pie { padding-bottom: 110px; }
+  .cab-buscar { display: none; }
+}
+@media (max-width: 720px) {
+  .cab-iconos a span { display: none; }
+  .buscador { flex-direction: column; align-items: stretch; border-radius: 20px; padding: 8px; }
+  .b-campo { border-right: 0; border-bottom: 1px solid var(--borde); padding: 10px 14px; }
+  .b-campo:focus-within { border-radius: 12px; }
+  .buscador .btn { margin-top: 8px; border-radius: 14px; }
+  .fila.seis { grid-auto-columns: 42%; }
+  .fila.cuatro { grid-auto-columns: 80%; }
+  .flechas { display: none; }
+  .razones { grid-template-columns: 1fr; }
+  .pie-cols { grid-template-columns: 1fr 1fr; }
+  .pie-cols > :first-child { grid-column: 1 / -1; }
+  .pie-final { flex-direction: column; align-items: flex-start; }
+  .galeria { grid-template-columns: 1fr 1fr; grid-template-rows: 2fr 1fr; height: 400px; }
+  .galeria figure:first-child { grid-column: 1 / 3; grid-row: auto; }
+  .galeria figure:nth-child(n + 4) { display: none; }
+  .bloque-lado { grid-template-columns: 1fr; gap: 12px; }
+  .resenas { grid-template-columns: 1fr; }
+  .pregunta { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

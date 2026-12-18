@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andariegos Tours | Vive. Explora. Recuerda.</title>
+<meta name="description" content="Viajes en grupo desde La Romana: buggies, tirolesa, ríos, day pass y más. Mira el próximo viaje, su fecha y precio, y aparta tu cupo por WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/emblema.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js');
+/* Animación del logo: sale una sola vez al entrar a la web (o al recargar Inicio).
+   Al volver a Inicio desde otra página de la web, ya no se repite. */
+(function () { var yaSalio = false;
+  try { yaSalio = sessionStorage.getItem('andariegos-intro') === '1'; sessionStorage.setItem('andariegos-intro', '1'); } catch (e) {}
+  var recarga = performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+  if (!yaSalio || recarga) document.documentElement.classList.add('con-intro'); })();</script>
+</head>
+<body>
+<header class="sobre-foto">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+    <nav aria-label="Principal"><ul id="menu"><li><a href="index.html" class=act aria-current=page>Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="salidas.html">Salidas</a></li><li><a href="paquetes.html">Paquetes</a></li><li><a href="destino.html">Próximo destino</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+
+<!-- ===== PORTADA: foto grande del grupo + datos del viaje ===== -->
+<section class="hero">
+  <div class="hero-portada">
+    <!-- Fotos que van pasando en la portada: agrega o quita líneas <img> para cambiarlas -->
+    <div class="hero-fotos">
+      <img class="hero-foto activa" src="img/fotos/foto-59.jpg" alt="Más de cuarenta viajeros de Andariegos Tours posando juntos en un day pass" fetchpriority="high">
+      <img class="hero-foto" data-src="img/fotos/foto-13.jpg" alt="El grupo con cascos listo para la aventura en el parque">
+      <img class="hero-foto" data-src="img/fotos/foto-23.jpg" alt="Buggy de Andariegos Tours por un camino de montaña">
+      <img class="hero-foto" data-src="img/fotos/foto-73.jpg" alt="Familia con niños lista para el viaje con Andariegos Tours">
+      <img class="hero-foto" data-src="img/fotos/foto-54.jpg" alt="Amigos jugando dominó en una mesa del day pass">
+      <img class="hero-foto" data-src="img/fotos/foto-33.jpg" alt="Buggy levantando lodo a toda velocidad en el camino">
+      <img class="hero-foto" data-src="img/fotos/foto-38.jpg" alt="Todo el grupo junto en la montaña, celebrando">
+      <img class="hero-foto" data-src="img/fotos/foto-39.jpg" alt="Viajeros subiendo en teleférico sobre el valle">
+      <img class="hero-foto" data-src="img/fotos/foto-08.jpg" alt="Amigos listos en su buggy para salir al camino">
+      <img class="hero-foto" data-src="img/fotos/foto-84.jpg" alt="El grupo completo reunido al final del día">
+    </div>
+    <div class="hero-puntos" role="group" aria-label="Fotos de la portada"></div>
+    <div class="wrap hero-in">
+      <h1>Vive. Explora. Recuerda.</h1>
+      <p class="lead">Viajes en grupo desde La Romana: montaña, ríos, buggies y day pass, con todo organizado.</p>
+    </div>
+  </div>
+  <!-- Buscador con pestañas (como los grandes sitios de viajes): el próximo viaje y cada experiencia -->
+  <div class="wrap hero-barra">
+    <div class="buscador-caja">
+      <div class="buscador-tabs" role="tablist" aria-label="¿Qué quieres hacer?"><button type="button" role="tab" id="bt-viaje" aria-controls="bp-viaje" aria-selected="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>Próximo viaje</button><button type="button" role="tab" id="bt-buggies" aria-controls="bp-buggies" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>Buggies</button><button type="button" role="tab" id="bt-senderismo" aria-controls="bp-senderismo" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Senderismo</button><button type="button" role="tab" id="bt-daypass" aria-controls="bp-daypass" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Day Pass</button><button type="button" role="tab" id="bt-hoteles" aria-controls="bp-hoteles" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Hoteles</button><button type="button" role="tab" id="bt-viajes" aria-controls="bp-viajes" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Viajes</button></div>
+      <div class="buscador" id="bp-viaje" role="tabpanel" aria-labelledby="bt-viaje">
+      <div class="campo"><small>Próximo viaje</small><b>Saltos de Jarabacoa</b></div>
+      <div class="campo"><small>Fecha</small><b>Sáb 20 feb · 5:30 a. m.</b></div>
+      <div class="campo"><small>Encuentro</small><b>Parque Central, La Romana</b></div>
+      <div class="campo"><small>Precio</small><b>RD$3,500</b> <span class="demo">Datos de ejemplo</span></div>
+      <a class="btn" data-wa="Hola Andariegos Tours, quiero apartar cupo para el viaje Saltos de Jarabacoa del sábado 20 de febrero." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Apartar mi cupo</a>
+    </div>
+      <div class="buscador otro" id="bp-buggies" role="tabpanel" aria-labelledby="bt-buggies" hidden>
+        <div class="campo"><small>Experiencia</small><b>Buggies</b></div>
+        <div class="campo"><small>De qué se trata</small><b>Adrenalina y lodo por caminos de montaña.</b></div>
+        <a class="btn ghost" href="buggies.html">Ver detalles</a>
+        <a class="btn" data-wa="Hola Andariegos Tours, quiero información sobre los buggies." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir información</a>
+      </div>
+      <div class="buscador otro" id="bp-senderismo" role="tabpanel" aria-labelledby="bt-senderismo" hidden>
+        <div class="campo"><small>Experiencia</small><b>Senderismo</b></div>
+        <div class="campo"><small>De qué se trata</small><b>Rutas guiadas para disfrutar la montaña a tu ritmo.</b></div>
+        <a class="btn ghost" href="senderismo.html">Ver detalles</a>
+        <a class="btn" data-wa="Hola Andariegos Tours, quiero información sobre senderismo." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir información</a>
+      </div>
+      <div class="buscador otro" id="bp-daypass" role="tabpanel" aria-labelledby="bt-daypass" hidden>
+        <div class="campo"><small>Experiencia</small><b>Day Pass</b></div>
+        <div class="campo"><small>De qué se trata</small><b>Un día completo de piscina, playa y descanso.</b></div>
+        <a class="btn ghost" href="daypass.html">Ver detalles</a>
+        <a class="btn" data-wa="Hola Andariegos Tours, quiero información sobre el day pass." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir información</a>
+      </div>
+      <div class="buscador otro" id="bp-hoteles" role="tabpanel" aria-labelledby="bt-hoteles" hidden>
+        <div class="campo"><small>Experiencia</small><b>Hoteles</b></div>
+        <div class="campo"><small>De qué se trata</small><b>Reservas de hoteles y resort sin complicaciones.</b></div>
+        <a class="btn ghost" href="hoteles.html">Ver detalles</a>
+        <a class="btn" data-wa="Hola Andariegos Tours, quiero información sobre reservar un hotel." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir información</a>
+      </div>
+      <div class="buscador otro" id="bp-viajes" role="tabpanel" aria-labelledby="bt-viajes" hidden>
+        <div class="campo"><small>Experiencia</small><b>Viajes</b></div>
+        <div class="campo"><small>De qué se trata</small><b>Paquetes organizados de principio a fin.</b></div>
+        <a class="btn ghost" href="viajes.html">Ver detalles</a>
+        <a class="btn" data-wa="Hola Andariegos Tours, quiero información sobre los viajes turísticos." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir información</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POR QUÉ VIAJAR CON NOSOTROS ===== -->
+<section class="ventajas" aria-label="Por qué viajar con Andariegos">
+  <div class="wrap">
+    <ul>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Salimos desde La Romana</b><span>Punto de encuentro fijo y hora exacta.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><div><b>Todo organizado</b><span>Tú solo te montas y disfrutas.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><div><b>Reserva por WhatsApp</b><span>Sin formularios largos ni esperas.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>Viajes en grupo</b><span>Gente nueva, buen ambiente y fotos para recordar.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== VIAJE DISPONIBLE (edita aquí los datos de cada viaje nuevo) ===== -->
+<section class="viaje-seccion" id="viaje">
+  <div class="wrap">
+    <div class="encabezado">
+      <h2>El próximo viaje</h2>
+      <p class="lead">Lo escoge Jesús y sale con fecha fija: aquí tienes la hora, el punto de encuentro y el precio. <span class="demo">Datos de ejemplo</span></p>
+    </div>
+    <article class="viaje">
+      <figure class="viaje-foto">
+        <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1400&q=70" alt="Salto de agua entre la vegetación" loading="lazy">
+        <span class="demo">Datos de ejemplo</span>
+              </figure>
+
+      <div class="viaje-info">
+        <h3>Saltos de Jarabacoa</h3>
+        <p class="viaje-tipo"><span>Senderismo</span><span class="cuenta" data-cuenta="2027-02-20"></span></p>
+        <p class="lead">Un día entre montañas para caminar hasta el Salto de Baiguate y el Salto de Jimenoa, con almuerzo típico en Jarabacoa.</p>
+
+        <details class="viaje-mas">
+          <summary>Qué incluye y qué llevar</summary>
+          <div class="viaje-listas">
+            <div>
+              <h4>Incluye</h4>
+              <ul>
+                <li>Transporte ida y vuelta con aire acondicionado</li>
+                <li>Guía durante todo el recorrido</li>
+                <li>Entradas a los dos saltos</li>
+                <li>Desayuno y almuerzo</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Lleva</h4>
+              <ul>
+                <li>Tenis o zapatos de montaña</li>
+                <li>Traje de baño, toalla y ropa seca</li>
+                <li>Agua y protector solar</li>
+                <li>Cédula</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <dl class="viaje-datos">
+          <div><dt>Fecha</dt><dd>Sábado 20 de febrero de 2027</dd></div>
+          <div><dt>Salida</dt><dd>5:30 a. m. · regreso 8:00 p. m. aprox.</dd></div>
+          <div><dt>Encuentro</dt><dd>Parque Central de La Romana, frente a la iglesia</dd></div>
+          <div><dt>Precio</dt><dd><b class="viaje-precio">RD$3,500</b> por persona</dd></div>
+        </dl>
+
+        <div class="viaje-cierre">
+          <p class="viaje-cupos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>12</b> de 30 cupos libres · aparta con RD$1,500</span></p>
+          <div class="cta">
+            <a class="btn" data-wa="Hola Andariegos Tours, quiero apartar cupo para el viaje Saltos de Jarabacoa del sábado 20 de febrero." href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Apartar mi cupo</a>
+            <a class="btn ghost" href="salidas.html">Otras salidas</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== EXPLORA POR EXPERIENCIA (carrusel) ===== -->
+<section class="explora-seccion">
+  <div class="wrap">
+    <div class="encabezado">
+      <h2>Explora por experiencia</h2>
+      <p class="lead">Escoge lo que te emociona y te armamos el plan, en grupo o a tu medida.</p>
+    </div>
+    <div class="carrusel">
+      <button class="carrusel-btn prev" type="button" aria-label="Anteriores"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <ul class="ofertas carrusel-pista">
+        <li><a href="buggies.html"><img src="img/fotos/mini/foto-19.jpg" alt="" loading="lazy"><span><b>Buggies</b>Adrenalina y lodo por caminos de montaña.</span></a></li>
+        <li><a href="senderismo.html"><img src="img/fotos/mini/foto-36.jpg" alt="" loading="lazy"><span><b>Senderismo</b>Rutas guiadas a tu ritmo.</span></a></li>
+        <li><a href="daypass.html"><img src="img/fotos/mini/foto-41.jpg" alt="" loading="lazy"><span><b>Day Pass</b>Playa, piscina y descanso.</span></a></li>
+        <li><a href="hoteles.html"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=70" alt="" loading="lazy"><span><b>Hoteles y resort</b>Reservas sin complicaciones.</span></a></li>
+        <li><a href="viajes.html"><img src="img/fotos/mini/foto-38.jpg" alt="" loading="lazy"><span><b>Viajes turísticos</b>Todo organizado de principio a fin.</span></a></li>
+      </ul>
+      <button class="carrusel-btn next" type="button" aria-label="Siguientes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CÓMO RESERVAR: el camino ===== -->
+<section class="camino-seccion">
+  <div class="wrap">
+    <div class="encabezado">
+      <h2>Cómo reservar</h2>
+      <p class="lead">Todo se coordina por WhatsApp, sin formularios largos.</p>
+    </div>
+    <ol class="camino">
+      <li><span class="parada">1</span><h3>Escoge el viaje</h3><p>Mira la fecha, la hora de salida, el punto de encuentro y el precio.</p></li>
+      <li><span class="parada">2</span><h3>Aparta tu cupo</h3><p>Escríbenos por WhatsApp y separa tu lugar con el depósito.</p></li>
+      <li><span class="parada">3</span><h3>Súbete a la guagua</h3><p>Salimos de madrugada desde La Romana y vivimos el día en grupo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== ANUNCIO: videos de nuestras salidas, estilo comercial =====
+     Cada canal es un video distinto. Para poner un video nuevo, guarda el archivo en la carpeta "video"
+     con el nombre que dice data-src (por ejemplo video/buggies.mp4). Mientras no exista, se ve la foto
+     con el aviso "Video próximamente". -->
+<section class="anuncio-seccion" aria-labelledby="anuncio-h">
+  <div class="wrap anuncio-cab">
+    <h2 id="anuncio-h">Videos de nuestras salidas</h2>
+  </div>
+
+  <div class="anuncio-pantalla" data-estado="cargando">
+    <video class="anuncio-fondo" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <img class="anuncio-foto-fondo" src="img/fotos/mini/foto-59.jpg" alt="" aria-hidden="true">
+    <div class="anuncio-marco">
+      <video class="anuncio-video" muted playsinline preload="none"></video>
+      <img class="anuncio-foto" src="img/fotos/foto-59.jpg" alt="">
+      <span class="anuncio-pronto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Video próximamente</span>
+    </div>
+    <div class="wrap anuncio-texto">
+      <span class="anuncio-chip">Video real del grupo</span>
+      <p class="anuncio-titulo" aria-live="polite"></p>
+      <p class="anuncio-sub"></p>
+      <div class="anuncio-botones">
+        <a class="btn anuncio-reservar" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Quiero vivirlo</a>
+        <button class="anuncio-sonido" type="button" aria-pressed="false"><svg class="i con" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg class="i sin" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><span>Activar sonido</span></button>
+      </div>
+    </div>
+    <div class="anuncio-barra" aria-hidden="true"><span></span></div>
+  </div>
+
+  <div class="wrap">
+    <ul class="anuncio-canales" aria-label="Escoge un video">
+      <li><button type="button" class="canal" aria-pressed="false"
+        data-src="video/buggies.mp4" data-poster="img/fotos/foto-33.jpg"
+        data-titulo="Buggies" data-sub="Lodo, velocidad y caminos de montaña."
+        data-wa="Hola Andariegos Tours, vi el video de los buggies y quiero vivirlo.">
+        <img src="img/fotos/mini/foto-33.jpg" alt="" loading="lazy"><span class="canal-txt"><b>Buggies</b><small class="canal-estado">Video próximamente</small></span><span class="canal-barra"><span></span></span></button></li>
+      <li><button type="button" class="canal" aria-pressed="false"
+        data-src="video/viaje.mp4" data-poster="img/fotos/foto-59.jpg"
+        data-titulo="Day Pass" data-sub="Carrera de sacos, la soga y todo el grupo junto."
+        data-wa="Hola Andariegos Tours, vi el video del day pass y quiero ir al próximo.">
+        <img src="img/fotos/mini/foto-64.jpg" alt="" loading="lazy"><span class="canal-txt"><b>Day Pass</b><small class="canal-estado">1:32</small></span><span class="canal-barra"><span></span></span></button></li>
+      <li><button type="button" class="canal" aria-pressed="false"
+        data-src="video/senderismo.mp4" data-poster="img/fotos/foto-38.jpg"
+        data-titulo="Senderismo" data-sub="Montaña, ríos y vistas que no se olvidan."
+        data-wa="Hola Andariegos Tours, vi el video de senderismo y quiero ir.">
+        <img src="img/fotos/mini/foto-38.jpg" alt="" loading="lazy"><span class="canal-txt"><b>Senderismo</b><small class="canal-estado">Video próximamente</small></span><span class="canal-barra"><span></span></span></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FOTOS REALES ===== -->
+<section class="fotos-seccion">
+  <div class="wrap">
+    <div class="encabezado">
+      <h2>Así se vive un viaje</h2>
+      <p class="lead">Fotos reales de nuestras salidas: gente de verdad, lodo de verdad y muchas risas.</p>
+    </div>
+    <div class="mosaico">
+      <figure class="cuadro grande"><img src="img/fotos/foto-59.jpg" alt="Más de cuarenta viajeros posando juntos en el day pass" loading="lazy"></figure>
+      <figure class="cuadro "><img src="img/fotos/mini/foto-47.jpg" alt="Buggy naranja salpicando lodo" loading="lazy"></figure>
+      <figure class="cuadro "><img src="img/fotos/mini/foto-50.jpg" alt="Pareja en la telesilla sobre el valle" loading="lazy"></figure>
+      <figure class="cuadro "><img src="img/fotos/mini/foto-73.jpg" alt="Una familia posando en el day pass" loading="lazy"></figure>
+      <figure class="cuadro "><img src="img/fotos/mini/foto-70.jpg" alt="Dos amigas riendo con sus pulseras" loading="lazy"></figure>
+      <figure class="cuadro ancho"><img src="img/fotos/foto-17.jpg" alt="Viajera volando en tirolesa sobre la montaña" loading="lazy"></figure>
+      <figure class="cuadro "><img src="img/fotos/mini/foto-69.jpg" alt="Amigos con pasamontañas en un buggy" loading="lazy"></figure>
+      <figure class="cuadro "><img src="img/fotos/mini/foto-42.jpg" alt="Viajero saludando desde un caballo" loading="lazy"></figure>
+    </div>
+    <p class="mosaico-pie"><a href="nosotros.html">Ver más momentos</a></p>
+  </div>
+</section>
+
+
+
+<section class="band">
+  <div class="wrap">
+    <h2>¡El próximo destino lo elegimos juntos!</h2>
+    <p class="lead">Estamos preparando la próxima aventura y queremos que seas parte de la elección.</p>
+    <a class="btn" href="destino.html">Vota ahora</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap pie-cols">
+    <div class="pie-marca">
+      <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+      <p>Vive. Explora. Recuerda.<br>Viajes en grupo desde La Romana, República Dominicana.</p>
+      <p><a href="https://www.instagram.com/anda.riegostours/" target="_blank" rel="noopener">Instagram @anda.riegostours</a><br><a data-wa href="#" target="_blank" rel="noopener">WhatsApp (829) 455-3850</a></p>
+    </div>
+    <nav aria-label="Experiencias"><h3>Experiencias</h3><a href="buggies.html">Buggies</a><a href="senderismo.html">Senderismo</a><a href="daypass.html">Day Pass</a><a href="hoteles.html">Hoteles y resort</a><a href="viajes.html">Viajes turísticos</a></nav>
+    <nav aria-label="Viaja con nosotros"><h3>Viaja con nosotros</h3><a href="salidas.html">Próximas salidas</a><a href="paquetes.html">Paquetes</a><a href="destino.html">Próximo destino</a><a href="nosotros.html">Nosotros</a><a href="testimonios.html">Testimonios</a></nav>
+    <nav aria-label="Ayuda"><h3>Ayuda</h3><a href="contacto.html">Contacto</a><a href="politicas.html">Políticas</a><a href="servicios.html">Servicios</a></nav>
+  </div>
+  <div class="wrap pie-final">© <span class="y"></span> Andariegos Tours · Todos los derechos reservados.</div>
+</footer>
+<!-- Botón para apagar la música de entrada (solo se ve mientras suena) -->
+<button class="musica-btn" type="button" hidden><span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Quitar música</button>
+<a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+<script src="js/main.js"></script>
+</body>
+</html>

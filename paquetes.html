@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paquetes | Andariegos Tours</title>
+<meta name="description" content="Combina experiencias y ahorra con los paquetes de Andariegos Tours.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/interior.css">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/emblema.png">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+    <nav aria-label="Principal"><ul id="menu"><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="salidas.html">Salidas</a></li><li><a href="paquetes.html" class=act aria-current=page>Paquetes</a></li><li><a href="destino.html">Próximo destino</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="interior">
+
+<!-- ===== PORTADA ===== -->
+<section class="ph">
+  <div class="ph-foto" style="--foto:url('../img/fotos/foto-17.jpg')"></div>
+  <div class="wrap">
+    <nav class="migas" aria-label="Estás aquí"><a href="index.html">Inicio</a><span>Paquetes</span></nav>
+    <h1>Dos aventuras, <span class="verde">un plan</span></h1>
+    <p class="lead">Combina experiencias en un solo viaje y vive más en un mismo día. Escoge uno de nuestros paquetes o arma el tuyo.</p>
+  </div>
+  <a class="ph-bajar" href="#paquetes" aria-label="Ver los paquetes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+</section>
+
+<!-- ===== PAQUETES (tarjetas que se voltean) ===== -->
+<section class="sec" id="paquetes">
+  <div class="wrap">
+    <div class="sec-cab revela"><div><span class="antetitulo">Combinaciones</span><h2>Nuestros paquetes</h2></div><p class="lead">Toca una tarjeta para darle la vuelta y ver qué incluye.</p></div>
+    <div class="paquetes">
+      <div class="volteo revela" style="--d:0">
+        <div class="volteo-in">
+          <div class="cara frente"><img src="img/fotos/foto-47.jpg" alt="" loading="lazy"><div class="frente-txt"><h3>Aventura completa</h3><p>Senderismo + Buggies</p><button class="voltear" type="button">Ver qué incluye <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div></div>
+          <div class="cara atras">
+            <h3>Aventura completa</h3>
+            <ul class="combo"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Senderismo guiado</li><li class="combo-mas" aria-hidden="true">+</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l2-4h9l4 4h3v5h-2M9 17h6"/></svg>Recorrido en buggies</li></ul>
+            <p class="precio">Desde <span class="tbd">por completar</span></p>
+            <div class="acciones"><a class="btn" data-wa="Hola Andariegos Tours, me interesa el paquete Aventura completa (Senderismo + Buggies)." href="#" target="_blank" rel="noopener">Me interesa</a><button class="voltear" type="button">Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="volteo revela" style="--d:1">
+        <div class="volteo-in">
+          <div class="cara frente"><img src="img/fotos/foto-41.jpg" alt="" loading="lazy"><div class="frente-txt"><h3>Relax y adrenalina</h3><p>Day Pass + Buggies</p><button class="voltear" type="button">Ver qué incluye <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div></div>
+          <div class="cara atras">
+            <h3>Relax y adrenalina</h3>
+            <ul class="combo"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Day Pass con piscina</li><li class="combo-mas" aria-hidden="true">+</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l2-4h9l4 4h3v5h-2M9 17h6"/></svg>Recorrido en buggies</li></ul>
+            <p class="precio">Desde <span class="tbd">por completar</span></p>
+            <div class="acciones"><a class="btn" data-wa="Hola Andariegos Tours, me interesa el paquete Relax y adrenalina (Day Pass + Buggies)." href="#" target="_blank" rel="noopener">Me interesa</a><button class="voltear" type="button">Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="volteo revela" style="--d:2">
+        <div class="volteo-in">
+          <div class="cara frente"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><div class="frente-txt"><h3>Fin de semana</h3><p>Hotel + una excursión a elegir</p><button class="voltear" type="button">Ver qué incluye <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div></div>
+          <div class="cara atras">
+            <h3>Fin de semana</h3>
+            <ul class="combo"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hotel o resort</li><li class="combo-mas" aria-hidden="true">+</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Una excursión a elegir</li></ul>
+            <p class="precio">Desde <span class="tbd">por completar</span></p>
+            <div class="acciones"><a class="btn" data-wa="Hola Andariegos Tours, me interesa el paquete Fin de semana (Hotel + una excursión)." href="#" target="_blank" rel="noopener">Me interesa</a><button class="voltear" type="button">Volver</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARMA TU PAQUETE ===== -->
+<section class="sec gris">
+  <div class="wrap">
+    <div class="sec-cab revela"><div><span class="antetitulo">A tu medida</span><h2>Arma tu paquete</h2></div><p class="lead">Escoge las experiencias que quieres juntar y cuántos van. Te enviamos el precio por WhatsApp.</p></div>
+    <div class="armador revela">
+      <div class="piezas" role="group" aria-label="Experiencias">
+        <div class="pieza"><input type="checkbox" id="p1" value="Senderismo"><label for="p1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Senderismo</label></div>
+        <div class="pieza"><input type="checkbox" id="p2" value="Buggies"><label for="p2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l2-4h9l4 4h3v5h-2M9 17h6"/></svg>Buggies</label></div>
+        <div class="pieza"><input type="checkbox" id="p3" value="Day Pass"><label for="p3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Day Pass</label></div>
+        <div class="pieza"><input type="checkbox" id="p4" value="Hotel o resort"><label for="p4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hotel o resort</label></div>
+        <div class="pieza"><input type="checkbox" id="p5" value="Viaje turístico"><label for="p5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Viaje turístico</label></div>
+        <div class="pieza"><input type="checkbox" id="p6" value="Transporte desde La Romana"><label for="p6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M3 11h18"/></svg>Transporte</label></div>
+      </div>
+      <div class="resumen">
+        <b>Tu paquete</b>
+        <div class="resumen-pila" aria-live="polite"></div>
+        <div class="personas">Personas <button class="menos" type="button" aria-label="Una persona menos">−</button><output aria-live="polite">2</output><button class="mas" type="button" aria-label="Una persona más">+</button></div>
+        <a class="btn" data-armar href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir precio por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap pie-cols">
+    <div class="pie-marca">
+      <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+      <p>Vive. Explora. Recuerda.<br>Viajes en grupo desde La Romana, República Dominicana.</p>
+      <p><a href="https://www.instagram.com/anda.riegostours/" target="_blank" rel="noopener">Instagram @anda.riegostours</a><br><a data-wa href="#" target="_blank" rel="noopener">WhatsApp (829) 455-3850</a></p>
+    </div>
+    <nav aria-label="Experiencias"><h3>Experiencias</h3><a href="buggies.html">Buggies</a><a href="senderismo.html">Senderismo</a><a href="daypass.html">Day Pass</a><a href="hoteles.html">Hoteles y resort</a><a href="viajes.html">Viajes turísticos</a></nav>
+    <nav aria-label="Viaja con nosotros"><h3>Viaja con nosotros</h3><a href="salidas.html">Próximas salidas</a><a href="paquetes.html">Paquetes</a><a href="destino.html">Próximo destino</a><a href="nosotros.html">Nosotros</a><a href="testimonios.html">Testimonios</a></nav>
+    <nav aria-label="Ayuda"><h3>Ayuda</h3><a href="contacto.html">Contacto</a><a href="politicas.html">Políticas</a><a href="servicios.html">Servicios</a></nav>
+  </div>
+  <div class="wrap pie-final">© <span class="y"></span> Andariegos Tours · Todos los derechos reservados.</div>
+</footer>
+<a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+<script src="js/main.js"></script>
+<script src="js/interior.js"></script>
+</body>
+</html>

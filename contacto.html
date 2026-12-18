@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Andariegos Tours</title>
+<meta name="description" content="Reserva tu aventura con Andariegos Tours.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="img/emblema.png">
+<meta name="theme-color" content="#ffffff">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+    <nav aria-label="Principal"><ul id="menu"><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="salidas.html">Salidas</a></li><li><a href="paquetes.html">Paquetes</a></li><li><a href="destino.html">Próximo destino</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html" class=act aria-current=page>Contacto</a></li></ul></nav>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="page-head"><div class="wrap"><h1>Hablemos de tu viaje</h1><p class="lead">Cuéntanos qué quieres vivir y te respondemos por WhatsApp.</p></div></section>
+<section class="contact"><div class="wrap box">
+  <div>
+    <h2>Escríbenos</h2>
+    <div class="links">
+      <a data-wa href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a>
+      <a href="https://www.instagram.com/anda.riegostours/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg> @anda.riegostours</a>
+    </div>
+  </div>
+  <form id="form">
+    <label for="c-nombre">Tu nombre</label>
+    <input id="c-nombre" name="nombre" autocomplete="given-name" required>
+    <div class="form-fila">
+      <div><label for="c-servicio">Servicio</label>
+      <select id="c-servicio" name="servicio"><option>Senderismo</option><option>Day Pass</option><option>Buggies</option><option>Hoteles y Resort</option><option>Viaje turístico</option></select></div>
+      <div><label for="c-personas">Personas</label>
+      <input id="c-personas" name="personas" type="number" min="1" inputmode="numeric" placeholder="Ej: 4"></div>
+    </div>
+    <label for="c-mensaje">Mensaje</label>
+    <textarea id="c-mensaje" name="mensaje" placeholder="Cuéntanos qué tienes en mente"></textarea>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+  </form>
+</div></section>
+</main>
+<footer>
+  <div class="wrap pie-cols">
+    <div class="pie-marca">
+      <a href="index.html" class="brand">Andariegos<span>tours</span></a>
+      <p>Vive. Explora. Recuerda.<br>Viajes en grupo desde La Romana, República Dominicana.</p>
+      <p><a href="https://www.instagram.com/anda.riegostours/" target="_blank" rel="noopener">Instagram @anda.riegostours</a><br><a data-wa href="#" target="_blank" rel="noopener">WhatsApp (829) 455-3850</a></p>
+    </div>
+    <nav aria-label="Experiencias"><h3>Experiencias</h3><a href="buggies.html">Buggies</a><a href="senderismo.html">Senderismo</a><a href="daypass.html">Day Pass</a><a href="hoteles.html">Hoteles y resort</a><a href="viajes.html">Viajes turísticos</a></nav>
+    <nav aria-label="Viaja con nosotros"><h3>Viaja con nosotros</h3><a href="salidas.html">Próximas salidas</a><a href="paquetes.html">Paquetes</a><a href="destino.html">Próximo destino</a><a href="nosotros.html">Nosotros</a><a href="testimonios.html">Testimonios</a></nav>
+    <nav aria-label="Ayuda"><h3>Ayuda</h3><a href="contacto.html">Contacto</a><a href="politicas.html">Políticas</a><a href="servicios.html">Servicios</a></nav>
+  </div>
+  <div class="wrap pie-final">© <span class="y"></span> Andariegos Tours · Todos los derechos reservados.</div>
+</footer>
+<a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+<script src="js/main.js"></script>
+</body>
+</html>
